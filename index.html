@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Harika | AI Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#0b0f1a;
+ --text:white;
+ --card:rgba(255,255,255,.05);
+ --primary:#7c7cff;
+}
+.light{
+ --bg:#f4f7ff;
+ --text:#0b0f1a;
+ --card:white;
+ --primary:#5a6cff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ transition:.5s;
+ overflow-x:hidden;
+}
+
+/* Bubble Background */
+.bubbles span{
+ position:absolute;
+ bottom:-100px;
+ width:40px;height:40px;
+ background:var(--primary);
+ border-radius:50%;
+ opacity:.15;
+ animation:rise 20s infinite linear;
+}
+@keyframes rise{
+ 0%{transform:translateY(0) scale(1);opacity:.2}
+ 100%{transform:translateY(-120vh) scale(.5);opacity:0}
+}
+
+/* Navbar */
+nav{
+ position:fixed;top:0;width:100%;
+ background:rgba(0,0,0,.4);
+ backdrop-filter:blur(10px);
+ padding:15px 50px;
+ display:flex;justify-content:space-between;align-items:center;
+ z-index:1000
+}
+nav a{color:var(--text);text-decoration:none;margin:0 15px;font-weight:500}
+nav a:hover{color:var(--primary)}
+
+.toggle{
+ cursor:pointer;
+ background:var(--card);
+ padding:8px 15px;
+ border-radius:20px;
+ box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+/* Sections */
+section{min-height:100vh;padding:120px 10%;position:relative;z-index:2}
+
+/* Hero */
+.hero{display:flex;align-items:center;justify-content:space-between;}
+.hero h1{font-size:3rem}
+.hero p{margin:15px 0;opacity:.85}
+
+/* Buttons */
+.btn{
+ padding:12px 28px;border-radius:30px;
+ background:var(--primary);color:white;
+ text-decoration:none;display:inline-block;
+ box-shadow:0 0 20px #7c7cff80;
+ transition:.3s
+}
+.btn:hover{transform:scale(1.08)}
+.btn-outline{
+ background:transparent;border:2px solid var(--primary);
+ margin-left:15px;color:var(--primary);
+}
+
+/* Avatar */
+.avatar{
+ width:320px;border-radius:50%;
+ box-shadow:0 0 50px var(--primary);
+ animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+ 0%{transform:translateY(0)}
+ 50%{transform:translateY(-15px)}
+ 100%{transform:translateY(0)}
+}
+
+/* Cards */
+.card{
+ background:var(--card);
+ padding:40px;border-radius:20px;
+ box-shadow:0 0 30px rgba(124,124,255,.2);
+ margin-top:30px;
+ backdrop-filter:blur(10px);
+}
+
+/* Projects */
+.project{
+ background:var(--card);
+ padding:25px;margin:20px 0;
+ border-radius:15px;
+ box-shadow:0 0 20px rgba(124,124,255,.2);
+ transition:.3s;
+}
+.project:hover{transform:translateY(-8px) scale(1.01);}
+
+/* Gallery */
+.masonry{column-count:3;column-gap:20px;}
+.masonry img{
+ width:100%;margin-bottom:20px;border-radius:15px;
+ cursor:pointer;transition:.4s;
+}
+.masonry img:hover{transform:scale(1.05);box-shadow:0 0 30px var(--primary);}
+
+/* Lightbox */
+.lightbox{
+ position:fixed;top:0;left:0;width:100%;height:100%;
+ background:rgba(0,0,0,.8);display:none;
+ align-items:center;justify-content:center;z-index:9999;
+}
+.lightbox img{max-width:90%;max-height:90%;border-radius:15px;}
+.close{position:absolute;top:30px;right:40px;font-size:40px;cursor:pointer;color:white}
+
+/* Responsive */
+@media(max-width:900px){
+ .hero{flex-direction:column;text-align:center}
+ .avatar{margin-top:40px}
+ .masonry{column-count:2}
+}
+@media(max-width:500px){.masonry{column-count:1}}
+
+footer{text-align:center;padding:40px;opacity:.7}
+</style>
+</head>
+
+<body>
+
+<!-- Bubble Animation -->
+<div class="bubbles">
+  <span style="left:5%;animation-duration:18s"></span>
+  <span style="left:15%;animation-duration:22s;width:60px;height:60px"></span>
+  <span style="left:30%;animation-duration:25s"></span>
+  <span style="left:50%;animation-duration:20s;width:50px;height:50px"></span>
+  <span style="left:70%;animation-duration:23s"></span>
+  <span style="left:85%;animation-duration:19s;width:70px;height:70px"></span>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <div><b>Harika.dev</b></div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <span class="toggle" onclick="toggleMode()">🌙</span>
+  </div>
+</nav>
+
+<!-- Home -->
+<section class="hero" id="home">
+  <div>
+    <h1>Hi, I'm <span style="color:var(--primary)">Sattu Harika</span></h1>
+    <p>AI Student • UI Developer • ServiceNow CSA Certified</p>
+    <p>Building intelligent, beautiful & user-focused digital experiences.</p>
+
+    <a href="#contact" class="btn">Hire Me</a>
+    <a href="Harikaresume.pdf" download class="btn btn-outline">Download Resume</a>
+  </div>
+
+ <img class="avatar girl-avatar" src="images/avatar.jpeg" alt="Harika Avatar">
+</section>
+
+<!-- About -->
+<section id="about">
+  <h1>About Me</h1>
+  <div class="card">
+    <p>Computer Science student with a minor degree in Artificial Intelligence, skilled in Java, SQL, and ServiceNow.</p>
+    <br>
+    <p>🎓 CSE Student</p>
+    <p>🤖 AI Minor</p>
+    <p>☁️ ServiceNow CSA Certified</p>
+    <p>💻 Java Developer</p>
+  </div>
+</section>
+
+<!-- Projects -->
+<!-- Projects -->
+<section id="projects">
+  <h1>Projects</h1>
+
+  <div class="project" style="padding:40px;">
+    <h2>QuizCraft 🎯</h2>
+    <p style="margin:10px 0;">
+      An interactive desktop-based quiz application designed to make learning engaging through
+      structured quizzes, real-time scoring, and smooth navigation.
+    </p>
+
+    <p><b>✨ Features:</b></p>
+    <ul style="margin-left:20px;opacity:.85;">
+      <li>User-friendly interface</li>
+      <li>Multiple-choice questions</li>
+      <li>Real-time score calculation</li>
+      <li>Interactive navigation</li>
+      <li>Structured quiz flow</li>
+    </ul>
+
+    <p style="margin-top:12px;">
+      <b>🛠 Technologies:</b> Java, Java Swing, OOP Concepts
+    </p>
+  </div>
+
+  <div class="project" style="padding:40px;">
+    <h2>AI Portfolio Website 🌐</h2>
+    <p style="margin:10px 0;">
+      A modern, responsive AI-themed personal portfolio website built to showcase skills, projects,
+      achievements, and professional profile in a visually appealing way.
+    </p>
+
+    <p style="margin-top:12px;">
+      <b>🛠 Technologies:</b> HTML, CSS, JavaScript
+    </p>
+  </div>
+
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <h1>My Inspirations & Interests</h1>
+  <div class="masonry">
+    <img src="images/img1.jpg" onclick="openLightbox(this.src)">
+    <img src="images/img2.jpg" onclick="openLightbox(this.src)">
+    <img src="images/img3.jpg" onclick="openLightbox(this.src)">
+    <img src="images/img4.jpg" onclick="openLightbox(this.src)">
+    <img src="images/img5.jpg" onclick="openLightbox(this.src)">
+    <img src="images/img6.jpg" onclick="openLightbox(this.src)">
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h1>Contact</h1>
+  <div class="card">
+    <p>📧 Email: sattuharika46@gmail.com</p>
+    <p>🔗 LinkedIn: linkedin.com/in/harikasattu</p>
+    <p>📱 Phone: 9493666831</p>
+  </div>
+</section>
+
+<footer>© 2026 Harika.dev • Built with ❤️ and AI</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="close" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img">
+</div>
+
+<script>
+function toggleMode(){
+ document.body.classList.toggle("light");
+}
+
+function openLightbox(src){
+ document.getElementById('lightbox').style.display='flex';
+ document.getElementById('lightbox-img').src = src;
+}
+function closeLightbox(){
+ document.getElementById('lightbox').style.display='none';
+}
+</script>
+
+</body>
+</html>
